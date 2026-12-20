@@ -10,5 +10,13 @@ fn main() {
 
     let hi_ok = agent_approvals::request_approval(2, 2, false);
     assert(hi_ok.ok && hi_ok.allowed);
+
+    let b1 = agent_approvals::request_approval(9, 0, false);
+    assert(!b1.ok && b1.rc == 1);
+    let b2 = agent_approvals::request_approval(1, 1, true);
+    assert(!b2.ok && b2.rc == 2 && !b2.allowed);
+    assert(agent_approvals::approvals_diagnostic(0) == "ok");
+    assert(agent_approvals::approvals_diagnostic(1) == "invalid risk tier (0..2) or negative approvals");
+    assert(agent_approvals::approvals_diagnostic(2) == "action explicitly denied by reviewer");
     print("E2E OK");
 }
