@@ -1,6 +1,6 @@
 # k-agent-approvals
 
-K1779 · 外部操作确认流程 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1779 · 外部操作确认流程 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 高危外部操作分层人工确认策略状态机（低风险自动放行、中风险单签、高风险双签、否决立即阻断）。
 
@@ -11,7 +11,7 @@ K1779 · 外部操作确认流程 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE)
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_approvals;`：
 
 ```sh
-k add kense-labs/k-agent-approvals --version "^0.1.0"
+k add kense-labs/k-agent-approvals --version "^0.1.1"
 k lock
 k audit
 ```
