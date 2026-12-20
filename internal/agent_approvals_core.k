@@ -1,4 +1,4 @@
-namespace core;
+namespace agent_approvals_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace agent_approvals;
 
 import std;
-import .internal.core;
+import .internal.agent_approvals_core;
 
 struct ApprovalVerdict {
     ok:      bool = false,
@@ -22,7 +22,7 @@ fn request_approval(risk: i64, approvals: i64, denied: bool) -> ApprovalVerdict 
     if risk < 0 || risk > 2 || approvals < 0 {
         return ApprovalVerdict { ok: false, rc: 1, .. };
     }
-    let need = core::required_approvals(risk);
+    let need = agent_approvals_core::required_approvals(risk);
     if denied {
         return ApprovalVerdict { ok: false, rc: 2, allowed: false, needed: need };
     }
