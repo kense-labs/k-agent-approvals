@@ -10,7 +10,7 @@ struct ApprovalVerdict {
     needed:  i64  = 0,
 }
 
-fn approvals_diagnostic(rc: i64) -> const u8[:] {
+inline fn approvals_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid risk tier (0..2) or negative approvals"; }
     if rc == 2 { return "action explicitly denied by reviewer"; }
@@ -18,7 +18,7 @@ fn approvals_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // risk: 0=low(auto), 1=medium(1 approval), 2=high(2 approvals)
-fn request_approval(risk: i64, approvals: i64, denied: bool) -> ApprovalVerdict {
+inline fn request_approval(risk: i64, approvals: i64, denied: bool) -> ApprovalVerdict {
     if risk < 0 || risk > 2 || approvals < 0 {
         return ApprovalVerdict { ok: false, rc: 1, .. };
     }
